@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================
+   Custom form styles (Campify)
+   ========================= */
+
+/* ---- Password toggle ---- */
+.pw-field{ position:relative; }
+.pw-input{
+  border:1.5px solid #521276;      /* ungu Campify */
+  border-radius:12px;
+  height:44px;
+  padding-right:44px;               /* ruang untuk ikon */
+  font-weight:500; color:#521276;
+  background:#fff;
+}
+.pw-input:focus{
+  outline:none;
+  box-shadow:0 0 0 0.25rem rgba(82,18,118,.20);
+  border-color:#521276;
+}
+.pw-toggle{
+  position:absolute; top:50%; right:8px; transform:translateY(-50%);
+  width:34px; height:34px; display:grid; place-items:center;
+  background:transparent; border:none; color:#521276; cursor:pointer;
+  border-radius:50%;
+}
+.pw-toggle:focus-visible{ outline:2px solid #B79AF2; outline-offset:2px; }
+.pw-toggle .icon{ width:20px; height:20px; }
+.d-none{ display:none; }
+
+/* ---- Date picker (kalender) ---- */
+.date-field{ position:relative; }
+.date-input{
+  border:1.5px solid #521276;
+  border-radius:12px;
+  height:44px;
+  padding:0 44px 0 14px;            /* ruang ikon kanan */
+  font-weight:500; color:#521276;
+  background:#fff;
+}
+.date-input:focus{
+  outline:none;
+  box-shadow:0 0 0 0.25rem rgba(82,18,118,.20);
+  border-color:#521276;
+}
+/* sembunyikan picker bawaan WebKit agar pakai ikon kustom di kanan */
+.date-input::-webkit-calendar-picker-indicator{
+  opacity:0; width:44px; height:100%; cursor:pointer;
+  position:absolute; right:0; top:0;
+}
+.date-ic{
+  position:absolute; right:10px; top:50%; transform:translateY(-50%);
+  width:18px; height:18px; color:#521276; pointer-events:none;
+  display:inline-block;
+}
+.privacy-note{
+  display:block; margin-top:6px;
+  font-size:.84rem; color:#6b5b8a;
+}
+
+/* ====== Fitur Utama: 3 foto kiri + 4 kartu kanan ====== */
+.fitur-area{
+  display:grid; grid-template-columns:220px 1fr;   /* kiri sempit, kanan lebar */
+  gap:28px; align-items:start; margin:8px 0 10px;
+}
+.fitur-side{ display:flex; flex-direction:column; gap:16px; }
+
+/* Foto kiri (atas–tengah–bawah) */
+.ph{ border-radius:24px; overflow:hidden; background:#fff; box-shadow:0 12px 22px rgba(0,0,0,.06); }
+.ph img{ width:100%; height:100%; object-fit:cover; display:block; }
+.ph-sm{ height:105px; }    /* atas & bawah kecil */
+.ph-md{ height:150px; }    /* tengah lebih besar */
+
+/* Ring ungu di foto atas */
+.ph.ring{ padding:4px; background:linear-gradient(135deg,#8D6AE8 0%, #6B43BA 100%); border-radius:28px; }
+.ph.ring img{ border-radius:20px; }
+
+/* Kanan: judul + 4 kartu fitur */
+.fitur-ttl{ text-align:center; color:#6B43BA; font-weight:800; margin:2px 0 12px; }
+.fitur-list{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+
+.fit-chip{
+  background:#fff; border:1.6px solid #D7D0E6; border-radius:22px;
+  padding:14px 16px; text-align:center; box-shadow:0 10px 24px rgba(0,0,0,.04);
+}
+.fit-chip h5{ margin:.1rem 0 .35rem; font-weight:800; font-size:1rem; color:#101114; }
+.fit-chip p{ margin:0; color:#5E6573; font-size:.92rem; line-height:1.55; }
+
+/* Responsif */
+@media (max-width:1000px){
+  .fitur-area{ grid-template-columns:1fr; }
+  .fitur-side{ flex-direction:row; justify-content:center; }
+  .ph-sm, .ph-md{ width:32%; height:120px; }
+  .fitur-list{ grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:640px){
+  .fitur-side{ gap:10px; }
+  .ph-sm, .ph-md{ width:32%; height:100px; }
+  .fitur-list{ grid-template-columns:1fr; }
+}

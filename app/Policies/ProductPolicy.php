@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Policies;
+
+use App\Models\Product;
+use App\Models\User;
+
+class ProductPolicy
+{
+    public function update(User $user, Product $product): bool
+    {
+        return $product->store?->user_id === $user->id || $user->role === 'admin';
+    }
+
+    public function delete(User $user, Product $product): bool
+    {
+        return $product->store?->user_id === $user->id || $user->role === 'admin';
+    }
+}
